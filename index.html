@@ -786,6 +786,186 @@
     ::-webkit-scrollbar-thumb {
       background: var(--border2);
     }
+
+    /* ===== RESPONSIVE ===== */
+
+    /* Tablet (≤900px) */
+    @media (max-width:900px) {
+      .rwin {
+        width: min(90vw, 380px) !important;
+      }
+
+      #icons-grid {
+        gap: 14px;
+        padding: 14px 10px;
+      }
+
+      .desk-icon {
+        width: 58px;
+      }
+
+      .icon-img {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
+
+      #topbar .logo {
+        font-size: 5px;
+      }
+
+      .tbtn {
+        font-size: 4.5px;
+        padding: 3px 5px;
+      }
+
+      #theme-panel,
+      #font-panel {
+        right: 6px;
+      }
+
+      #font-panel {
+        min-width: 170px;
+      }
+    }
+
+    /* Mobile (≤600px) — full-screen windows, bottom sheet style */
+    @media (max-width:600px) {
+      #app {
+        --base-font: 9px;
+      }
+
+      .rwin {
+        width: 100vw !important;
+        left: 0 !important;
+        top: auto !important;
+        bottom: 40px !important;
+        max-height: 70vh;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        position: fixed !important;
+      }
+
+      .rwin .resize-handle {
+        display: none;
+      }
+
+      .win-body {
+        max-height: calc(70vh - 36px);
+      }
+
+      #icons-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        justify-content: flex-start;
+        height: auto;
+        gap: 16px;
+        padding: 16px 12px;
+      }
+
+      .desk-icon {
+        width: 56px;
+      }
+
+      #taskbar {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding: 4px 6px;
+        gap: 4px;
+      }
+
+      .tbtn {
+        font-size: 4px;
+        padding: 3px 4px;
+        white-space: nowrap;
+      }
+
+      .tbtn.back {
+        flex-shrink: 0;
+      }
+
+      #topbar {
+        padding: 5px 8px;
+        gap: 5px;
+      }
+
+      #topbar .logo {
+        display: none;
+      }
+
+      .ctrl-btn {
+        font-size: 5px;
+        padding: 3px 5px;
+      }
+
+      #theme-panel {
+        right: 4px;
+        top: 34px;
+      }
+
+      #font-panel {
+        right: 4px;
+        top: 34px;
+        min-width: 160px;
+      }
+
+      #hint {
+        font-size: 5.5px;
+        white-space: normal;
+        text-align: center;
+        width: 80%;
+      }
+    }
+
+    /* Very small (≤380px) */
+    @media (max-width:380px) {
+      #app {
+        --base-font: 8px;
+      }
+
+      .desk-icon {
+        width: 48px;
+      }
+
+      .icon-img {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+      }
+
+      .icon-label {
+        font-size: 4px;
+        width: 48px;
+      }
+    }
+
+    /* Touch: make resize handle larger */
+    @media (pointer:coarse) {
+      .rwin .resize-handle {
+        width: 28px;
+        height: 28px;
+      }
+
+      .win-bar {
+        padding: 8px 10px;
+      }
+
+      .wbtn {
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+      }
+
+      .tbtn {
+        padding: 5px 8px;
+      }
+
+      .ctrl-btn {
+        padding: 5px 9px;
+      }
+    }
   </style>
 </head>
 
@@ -846,10 +1026,6 @@
           transform="rotate(-90,136,155)">ML</text>
         <text x="156" y="155" font-family="'Press Start 2P',monospace" font-size="4" fill="#fff" text-anchor="middle"
           transform="rotate(-90,156,155)">AI</text>
-        <text x="176" y="155" font-family="'Press Start 2P',monospace" font-size="4" fill="#fff" text-anchor="middle"
-          transform="rotate(-90,176,155)">OS</text>
-
-
 
         <!-- RIGHT SHELF -->
         <rect x="620" y="170" width="280" height="10" fill="var(--desk)" stroke="#5a2f00" stroke-width="1" />
@@ -901,9 +1077,9 @@
         <text x="500" y="298" font-family="'Press Start 2P',monospace" font-size="13" fill="var(--accent)"
           text-anchor="middle">AYUSH RAJ</text>
         <text x="500" y="320" font-family="'Press Start 2P',monospace" font-size="6.5" fill="var(--green)"
-          text-anchor="middle">M.Tech CSE @ NIT Mizoram</text>
+          text-anchor="middle">M.Tech CS @ NIT Mizoram</text>
         <text x="500" y="337" font-family="'Press Start 2P',monospace" font-size="5.5" fill="var(--text2)"
-          text-anchor="middle">Java C Python AI/ML</text>
+          text-anchor="middle">Java C++ Python AI/ML</text>
 
         <!-- divider line -->
         <line x1="390" y1="348" x2="610" y2="348" stroke="var(--border)" stroke-width="1" />
@@ -979,7 +1155,7 @@
         <path d="M850 402 Q864 402 864 414 Q864 426 850 426" fill="none" stroke="var(--border2)" stroke-width="2" />
         <!-- coffee text on mug -->
         <text x="835" y="411" font-family="'Press Start 2P',monospace" font-size="5" fill="var(--accent2)"
-          text-anchor="middle">C++</text>
+          text-anchor="middle">JAVA</text>
         <!-- steam -->
         <path d="M828 392 Q831 384 828 376" fill="none" stroke="var(--text2)" stroke-width="1.5" stroke-linecap="round">
           <animate attributeName="opacity" values="0.6;0;0.6" dur="2.2s" repeatCount="indefinite" />
@@ -1120,7 +1296,8 @@
 
         <!-- ABOUT WINDOW -->
         <div class="rwin" id="win-about">
-          <div class="win-bar" onmousedown="startDrag(event,'win-about')">
+          <div class="win-bar" onmousedown="startDrag(event,'win-about')"
+            ontouchstart="startDragTouch(event,'win-about')">
             <span class="win-bar-title">👤 ABOUT.exe — Ayush Raj</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('about')">_</button>
@@ -1136,11 +1313,26 @@
               B.Tech CS&E @ Techno International Batanagar<br />
               Jul 2020 – Jul 2024
             </div>
-            <div class="stitle">ABOUT</div>
+
+            <div class="stitle">OBJECTIVE</div>
             <div class="entry">
-              Building real-world software — from production ML classifiers to Android platforms. Co-founder of MAPP, an
-              AI-powered agri-tech platform targeting 60%+ of Mizoram's farming population.
+              Motivated M.Tech CS&E student at NIT Mizoram seeking a software engineering internship where I can apply
+              strong fundamentals in Java, C/C++, and Python to solve real-world problems. Passionate about AI/ML,
+              system design, and building production-ready applications. Looking to contribute to impactful projects
+              while growing as an engineer in a collaborative, fast-paced environment.
             </div>
+
+            <div class="stitle">ACHIEVEMENTS</div>
+            <div class="entry">
+              <span class="hl">🎓 GATE 2024 Qualified</span><br />
+              Cleared the Graduate Aptitude Test in Engineering (CS&E) — one of India's most competitive national-level
+              examinations. Enabled admission to M.Tech at NIT Mizoram.
+            </div>
+            <div class="entry">
+              <span class="hl">🏆 Smart India Hackathon 2022</span> — Blockchain DApp for PHR<br />
+              <span class="hl">🥈 Prayas Hackathon 2nd Place 2023</span> — Inter-College
+            </div>
+
             <div class="stitle">QUICK STATS</div>
             <div class="stat-row">
               <div class="stat-box">
@@ -1156,23 +1348,28 @@
                 <div class="stat-label">Certs</div>
               </div>
               <div class="stat-box">
-                <div class="stat-num">2</div>
-                <div class="stat-label">Hackathons</div>
+                <div class="stat-num">GATE</div>
+                <div class="stat-label">Qualified</div>
               </div>
             </div>
+
             <div class="stitle">LINKS</div>
             <div class="entry">
               <a href="https://github.com/Ayush10web" target="_blank">⟶ github.com/Ayush10web</a><br />
+              <a href="https://www.linkedin.com/in/ayushraj7292/" target="_blank">⟶
+                linkedin.com/in/ayushraj7292</a><br />
               <a href="mailto:ayushlithium@gmail.com">⟶ ayushlithium@gmail.com</a><br />
               +91 7292981615 &nbsp;|&nbsp; Aizawl, IN
             </div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-about')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-about')"
+            ontouchstart="startResizeTouch(event,'win-about')"></div>
         </div>
 
         <!-- PROJECTS WINDOW -->
         <div class="rwin" id="win-projects" style="width:440px;">
-          <div class="win-bar" onmousedown="startDrag(event,'win-projects')">
+          <div class="win-bar" onmousedown="startDrag(event,'win-projects')"
+            ontouchstart="startDragTouch(event,'win-projects')">
             <span class="win-bar-title">📁 PROJECTS/ — 4 items</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('projects')">_</button>
@@ -1210,12 +1407,14 @@
                 ]</a>
             </div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-projects')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-projects')"
+            ontouchstart="startResizeTouch(event,'win-projects')"></div>
         </div>
 
         <!-- SKILLS WINDOW -->
         <div class="rwin" id="win-skills" style="width:400px;">
-          <div class="win-bar" onmousedown="startDrag(event,'win-skills')">
+          <div class="win-bar" onmousedown="startDrag(event,'win-skills')"
+            ontouchstart="startDragTouch(event,'win-skills')">
             <span class="win-bar-title">⚙️ SKILLS.bat — Running...</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('skills')">_</button>
@@ -1252,13 +1451,15 @@
             <div><span class="tag">Microservices</span><span class="tag">Serverless</span><span class="tag">Big
                 Data</span><span class="tag">Software Architecture</span></div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-skills')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-skills')"
+            ontouchstart="startResizeTouch(event,'win-skills')"></div>
         </div>
 
         <!-- CERTS WINDOW -->
         <div class="rwin" id="win-certs" style="width:420px;">
-          <div class="win-bar" onmousedown="startDrag(event,'win-certs')">
-            <span class="win-bar-title">🏆 CERTIFICATES.txt — 5 verified</span>
+          <div class="win-bar" onmousedown="startDrag(event,'win-certs')"
+            ontouchstart="startDragTouch(event,'win-certs')">
+            <span class="win-bar-title">🏆 CERTS.txt — 5 verified</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('certs')">_</button>
               <button class="wbtn close-btn" onclick="closeWin('certs')">X</button>
@@ -1300,12 +1501,14 @@
                 Verify Certificate ]</a>
             </div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-certs')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-certs')"
+            ontouchstart="startResizeTouch(event,'win-certs')"></div>
         </div>
 
         <!-- CONTACT WINDOW -->
         <div class="rwin" id="win-contact" style="width:320px;">
-          <div class="win-bar" onmousedown="startDrag(event,'win-contact')">
+          <div class="win-bar" onmousedown="startDrag(event,'win-contact')"
+            ontouchstart="startDragTouch(event,'win-contact')">
             <span class="win-bar-title">📧 CONTACT.exe</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('contact')">_</button>
@@ -1329,20 +1532,26 @@
               <span class="hl">GITHUB</span><br />
               <a href="https://github.com/Ayush10web" target="_blank">github.com/Ayush10web</a>
             </div>
+            <div class="entry">
+              <span class="hl">LINKEDIN</span><br />
+              <a href="https://www.linkedin.com/in/ayushraj7292/" target="_blank">linkedin.com/in/ayushraj7292</a>
+            </div>
             <div class="stitle">OPEN TO</div>
             <div class="entry">
-              ✓ Summer Internships<br />
+              ✓ Internships<br />
               ✓ Research Collaborations<br />
               ✓ Remote &amp; On-site Roles<br />
               ✓ Open Source Projects
             </div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-contact')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-contact')"
+            ontouchstart="startResizeTouch(event,'win-contact')"></div>
         </div>
 
         <!-- AWARDS WINDOW -->
         <div class="rwin" id="win-awards" style="width:380px;">
-          <div class="win-bar" onmousedown="startDrag(event,'win-awards')">
+          <div class="win-bar" onmousedown="startDrag(event,'win-awards')"
+            ontouchstart="startDragTouch(event,'win-awards')">
             <span class="win-bar-title">🥇 AWARDS/ — Honors</span>
             <div class="win-bar-btns">
               <button class="wbtn" onclick="minimizeWin('awards')">_</button>
@@ -1350,6 +1559,12 @@
             </div>
           </div>
           <div class="win-body">
+            <div class="entry">
+              <span class="hl">🎓 GATE 2024 Qualified</span><br />
+              <span class="hl3">Graduate Aptitude Test in Engineering — CS&E</span><br />
+              Cleared one of India's most competitive national-level engineering exams. Enabled admission to M.Tech at
+              NIT Mizoram.
+            </div>
             <div class="entry">
               <span class="hl">🏆 Smart India Hackathon</span><br />
               <span class="hl3">Feb 2022</span><br />
@@ -1374,7 +1589,8 @@
               Computer Networks, Java, C, OOP
             </div>
           </div>
-          <div class="resize-handle" onmousedown="startResize(event,'win-awards')"></div>
+          <div class="resize-handle" onmousedown="startResize(event,'win-awards')"
+            ontouchstart="startResizeTouch(event,'win-awards')"></div>
         </div>
 
       </div><!-- /desktop -->
@@ -1498,19 +1714,6 @@
       awards: { top: 33, left: 85 },
     };
     const posOffset = { about: 0, projects: 1, skills: 2, certs: 3, contact: 4, awards: 5 };
-
-    function openWin(name) {
-      const win = document.getElementById('win-' + name);
-      if (!win) return;
-      if (openWindows[name]) { bringFront(name); return; }
-      const off = posOffset[name] * 28;
-      win.style.top = (defaultPos[name].top + off) + 'px';
-      win.style.left = (defaultPos[name].left + off) + 'px';
-      win.classList.add('open');
-      openWindows[name] = true;
-      bringFront(name);
-      setTb(name, true);
-    }
 
     function closeWin(name, silent) {
       const win = document.getElementById('win-' + name);
@@ -1652,6 +1855,118 @@
       w.addEventListener('mousedown', () => {
         const name = w.id.replace('win-', '');
         bringFront(name);
+      });
+      w.addEventListener('touchstart', () => {
+        const name = w.id.replace('win-', '');
+        bringFront(name);
+      }, { passive: true });
+    });
+
+    // TOUCH DRAG
+    function startDragTouch(e, winId) {
+      if (window.innerWidth <= 600) return; // mobile uses fixed position
+      const touch = e.touches[0];
+      const win = document.getElementById(winId);
+      const name = winId.replace('win-', '');
+      bringFront(name);
+      const startX = touch.clientX - win.offsetLeft;
+      const startY = touch.clientY - win.offsetTop;
+      function onMove(ev) {
+        ev.preventDefault();
+        const t = ev.touches[0];
+        const desk = document.getElementById('desktop');
+        const dr = desk.getBoundingClientRect();
+        let nx = t.clientX - startX;
+        let ny = t.clientY - startY;
+        nx = Math.max(0, Math.min(nx, dr.width - win.offsetWidth));
+        ny = Math.max(0, Math.min(ny, dr.height - win.offsetHeight));
+        win.style.left = nx + 'px';
+        win.style.top = ny + 'px';
+      }
+      function onEnd() {
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onEnd);
+      }
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    // TOUCH RESIZE
+    function startResizeTouch(e, winId) {
+      e.stopPropagation();
+      if (window.innerWidth <= 600) return;
+      const touch = e.touches[0];
+      const win = document.getElementById(winId);
+      const startW = win.offsetWidth;
+      const startH = win.offsetHeight;
+      const startX = touch.clientX;
+      const startY = touch.clientY;
+      function onMove(ev) {
+        ev.preventDefault();
+        const t = ev.touches[0];
+        const nw = Math.max(240, startW + (t.clientX - startX));
+        const nh = Math.max(120, startH + (t.clientY - startY));
+        win.style.width = nw + 'px';
+        win.style.height = nh + 'px';
+        const body = win.querySelector('.win-body');
+        if (body) body.style.maxHeight = (nh - 40) + 'px';
+      }
+      function onEnd() {
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onEnd);
+      }
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    // MOBILE: tap scene to zoom
+    document.getElementById('scene').addEventListener('touchend', function (e) {
+      e.preventDefault();
+      startZoom();
+    }, { passive: false });
+
+    // Responsive: on small screens open windows stacked
+    function openWin(name) {
+      const win = document.getElementById('win-' + name);
+      if (!win) return;
+      if (openWindows[name]) { bringFront(name); return; }
+      const isMobile = window.innerWidth <= 600;
+      if (!isMobile) {
+        const off = posOffset[name] * 28;
+        win.style.top = (defaultPos[name].top + off) + 'px';
+        win.style.left = (defaultPos[name].left + off) + 'px';
+        win.style.position = 'absolute';
+        win.style.bottom = '';
+      } else {
+        win.style.position = 'fixed';
+        win.style.left = '0';
+        win.style.bottom = '40px';
+        win.style.top = 'auto';
+        win.style.width = '100vw';
+      }
+      win.classList.add('open');
+      openWindows[name] = true;
+      bringFront(name);
+      setTb(name, true);
+    }
+
+    // Handle resize event — reposition open windows on mobile
+    window.addEventListener('resize', () => {
+      const isMobile = window.innerWidth <= 600;
+      Object.keys(openWindows).forEach(name => {
+        const win = document.getElementById('win-' + name);
+        if (!win) return;
+        if (isMobile) {
+          win.style.position = 'fixed';
+          win.style.left = '0';
+          win.style.bottom = '40px';
+          win.style.top = 'auto';
+          win.style.width = '100vw';
+        } else {
+          win.style.position = 'absolute';
+          win.style.width = '';
+          win.style.bottom = '';
+        }
       });
     });
   </script>
